@@ -1,8 +1,11 @@
-import React from "react";
 import doctorAvatar from "./assets/doctor-avatar.jpg";
 import heroPhoto from "./assets/healthcare-hero.jpg";
 
-const Arrow = ({ diagonal = false }) => (
+type ArrowProps = {
+  diagonal?: boolean;
+};
+
+const Arrow = ({ diagonal = false }: ArrowProps) => (
   <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
     {diagonal ? (
       <path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
@@ -83,7 +86,7 @@ function Hero() {
   );
 }
 
-function PhonePreview({ kind }) {
+function PhonePreview({ kind }: { kind: "lime-phone" }) {
   return (
     <div className={`phone-preview ${kind}`}>
       <div className="phone-speaker" />
